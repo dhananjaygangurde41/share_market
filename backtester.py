@@ -12,7 +12,7 @@ import json
 class Backtester:
     """Backtest trading strategies on historical data"""
 
-    def __init__(self, initial_capital: float = 100000):
+    def __init__(self, initial_capital: float = 10000):
         self.initial_capital = initial_capital
         self.capital = initial_capital
         self.positions = []

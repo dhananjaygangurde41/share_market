@@ -1,0 +1,26 @@
+from flask import Flask, render_template, jsonify
+from stock_scanner import StockScanner
+
+app = Flask(__name__)
+
+# Define your stock list (from config or hardcoded)
+nifty50_stocks = [
+    'RELIANCE', 'TCS', 'HDFCBANK', 'INFY', 'ICICIBANK',
+    'HINDUNILVR', 'ITC', 'SBIN', 'BHARTIARTL', 'KOTAKBANK'
+]
+
+@app.route('/')
+def index():
+    scanner = StockScanner(nifty50_stocks)
+    results = scanner.scan_all_stocks()
+    # Simple HTML display as table
+    return render_template('scanner.html', results=results)
+
+@app.route('/api/results')
+def api_results():
+    scanner = StockScanner(nifty50_stocks)
+    results = scanner.scan_all_stocks()
+    return jsonify(results)
+
+if __name__ == '__main__':
+    app.run(debug=True, host='0.0.0.0', port=8000)

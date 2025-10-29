@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head><title>Backtester</title></head>
+<body>
+    <h2>Backtest Your Strategy</h2>
+    <form method="post">
+        <label>Symbol:</label>
+        <input type="text" name="symbol" value="{{ symbol or '' }}" required>
+        <button type="submit">Run Backtest</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+    
+    {% if report %}
+        <h3>Summary Metrics</h3>
+        <ul>
+            <li>Initial Capital: ₹{{ report.summary.initial_capital }}</li>
+            <li>Final Capital: ₹{{ report.summary.final_capital }}</li>
+            <li>ROI: {{ report.summary.roi }}%</li>
+            <li>Max Drawdown: {{ report.summary.max_drawdown }}%</li>
+        </ul>
+        <h3>Trade Stats</h3>
+        <ul>
+            <li>Total Trades: {{ report.trades.total_trades }}</li>
+            <li>Win Rate: {{ report.trades.win_rate }}%</li>
+            <li>Avg Win: ₹{{ report.performance.avg_win }}</li>
+            <li>Avg Loss: ₹{{ report.performance.avg_loss }}</li>
+        </ul>
+        <h3>All Trades</h3>
+        <table border="1" cellpadding="6">
+            <tr>
+                <th>Entry Date</th><th>Exit Date</th><th>Entry Price</th>
+                <th>Exit Price</th><th>Shares</th>
+                <th>PnL</th><th>PnL %</th><th>Holding Days</th>
+            </tr>
+            {% for trade in report.all_trades %}
+            <tr>
+                <td>{{ trade.entry_date }}</td>
+                <td>{{ trade.exit_date }}</td>
+                <td>{{ trade.entry_price }}</td>
+                <td>{{ trade.exit_price }}</td>
+                <td>{{ trade.shares }}</td>
+                <td>{{ trade.pnl }}</td>
+                <td>{{ trade.pnl_percent }}</td>
+                <td>{{ trade.holding_days }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+    <br>
+    <a href="/">Back to Scanner</a>
+</body>
+</html>

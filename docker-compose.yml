@@ -13,6 +13,8 @@ services:
     networks:
       - trading_network
     restart: unless-stopped
+    ports:
+     - "8000:8000"
 
   redis:
     image: redis:7-alpine

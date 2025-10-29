@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Indian Stock Scanner Results</title>
+</head>
+<body>
+    <h2>Stock Scanner Results</h2>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Symbol</th><th>Price</th><th>RSI</th><th>EMA 9</th><th>VWAP</th><th>Signals</th>
+        </tr>
+        {% for res in results %}
+        <tr>
+            <td>{{ res.symbol }}</td>
+            <td>{{ res.price }}</td>
+            <td>{{ res.rsi }}</td>
+            <td>{{ res.ema_9 }}</td>
+            <td>{{ res.vwap }}</td>
+            <td>
+              <ul>
+              {% for sig in res.signals %}
+                <li>{{ sig }}</li>
+              {% endfor %}
+              </ul>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+<a href="/backtest">Go to Backtester</a>
+</body>
+</html>
