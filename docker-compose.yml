@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  scanner:
+    build: .
+    container_name: stock_scanner
+    environment:
+      - TZ=Asia/Kolkata
+      - SCAN_INTERVAL=300  # Scan every 5 minutes
+    volumes:
+      - ./results:/app/results
+      - ./config.json:/app/config.json
+    networks:
+      - trading_network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: trading_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - trading_network
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: trading_db
+    environment:
+      POSTGRES_DB: trading_data
+      POSTGRES_USER: trader
+      POSTGRES_PASSWORD: change_this_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - trading_network
+    restart: unless-stopped
+
+networks:
+  trading_network:
+    driver: bridge
+
+volumes:
+  redis_data:
+  postgres_data:

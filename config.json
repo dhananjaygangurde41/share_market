@@ -1,0 +1,50 @@
+{
+  "watchlist": {
+    "nifty50": [
+      "RELIANCE", "TCS", "HDFCBANK", "INFY", "ICICIBANK",
+      "HINDUNILVR", "ITC", "SBIN", "BHARTIARTL", "KOTAKBANK",
+      "LT", "AXISBANK", "ASIANPAINT", "MARUTI", "TITAN",
+      "SUNPHARMA", "ULTRACEMCO", "NESTLEIND", "BAJFINANCE", "WIPRO",
+      "HCLTECH", "TECHM", "POWERGRID", "NTPC", "M&M"
+    ],
+    "banknifty": [
+      "HDFCBANK", "ICICIBANK", "SBIN", "KOTAKBANK", "AXISBANK",
+      "INDUSINDBK", "BANKBARODA", "AUBANK", "BANDHANBNK", "FEDERALBNK"
+    ],
+    "custom": []
+  },
+  "indicators": {
+    "ema_periods": [9, 21, 50, 200],
+    "rsi_period": 14,
+    "rsi_oversold": 30,
+    "rsi_overbought": 70,
+    "bb_period": 20,
+    "bb_std_dev": 2,
+    "atr_period": 14
+  },
+  "filters": {
+    "min_volume": 100000,
+    "min_price": 10,
+    "max_price": 50000,
+    "liquid_stocks_only": true
+  },
+  "alerts": {
+    "enable_telegram": false,
+    "telegram_bot_token": "YOUR_BOT_TOKEN",
+    "telegram_chat_id": "YOUR_CHAT_ID",
+    "enable_email": false,
+    "email_to": "your_email@example.com"
+  },
+  "data_source": {
+    "provider": "yfinance",
+    "nse_suffix": ".NS",
+    "bse_suffix": ".BO",
+    "preferred_exchange": "NSE"
+  },
+  "scanning": {
+    "interval_seconds": 300,
+    "trading_hours_only": true,
+    "market_open": "09:15",
+    "market_close": "15:30"
+  }
+}
